@@ -20,7 +20,10 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     // 75 : accueil (valeur par défaut). 85 : photos et plans dans la page. 90 : photo agrandie.
-    qualities: [75, 85, 90]
+    qualities: [75, 85, 90],
+    // 31 jours : chaque image expirée est refaite et compte dans le quota de Vercel.
+    // Pour remplacer une photo, changer aussi son nom de fichier, sinon l'ancienne peut rester affichée chez les visiteurs déjà venus.
+    minimumCacheTTL: 2678400
   },
   async headers() {
     return [

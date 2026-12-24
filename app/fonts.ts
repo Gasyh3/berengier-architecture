@@ -1,18 +1,12 @@
 import localFont from "next/font/local";
 
+// Seules graisses affichées par le site : 400 et 600 (un texte en 500 utilise le fichier 400).
+// Les autres fichiers restent dans public/fonts : les déclarer ici avant d'employer une nouvelle graisse.
 export const racoleta = localFont({
   src: [
     { path: "../public/fonts/Recoleta Regular.woff2", weight: "400", style: "normal" },
-    { path: "../public/fonts/Recoleta SemiBold.woff2", weight: "600", style: "normal" },
-    { path: "../public/fonts/Recoleta Bold.woff2", weight: "700", style: "normal" },
-    { path: "../public/fonts/Recoleta Black.woff2", weight: "900", style: "normal" }
+    { path: "../public/fonts/Recoleta SemiBold.woff2", weight: "600", style: "normal" }
   ],
   variable: "--font-racoleta",
-  display: "swap"
-});
-
-export const reboleta = localFont({
-  src: [{ path: "../public/fonts/Recoleta Light.woff2", weight: "300", style: "normal" }],
-  variable: "--font-reboleta",
   display: "swap"
 });

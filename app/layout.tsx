@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Motion from "@/components/Motion";
-import { racoleta, reboleta } from "./fonts";
+import { racoleta } from "./fonts";
 import "./globals.css"; import "./refonte.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -140,7 +140,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" data-scroll-behavior="smooth" className={`${racoleta.variable} ${reboleta.variable}`}>
+    <html lang="fr" data-scroll-behavior="smooth" className={racoleta.variable}>
       <head>
         <script
           type="application/ld+json"
