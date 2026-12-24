@@ -15,7 +15,7 @@ type ContentPageProps = {
 };
 
 export default function ContentPage({ path, title, intro, sections }: ContentPageProps) {
-  const related = seoPages.filter((page) => page.href !== path && page.href !== "/contact");
+  const related = seoPages.filter((page) => page.href !== path);
 
   const breadcrumbLd = {
     "@context": "https://schema.org",

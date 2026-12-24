@@ -119,3 +119,114 @@ for (const { name, open } of entrances) {
     });
   });
 }
+
+test("/conception-video répond 308 vers /residentiel#projets", async ({ request }) => {
+  const response = await request.get("/conception-video", { maxRedirects: 0 });
+  expect(response.status()).toBe(308);
+  expect(response.headers()["location"]).toMatch(/\/residentiel#projets$/);
+});
+
+test("les en-têtes de sécurité sont présents et X-Powered-By absent", async ({ request }) => {
+  for (const path of pages) {
+    const headers = (await request.get(path)).headers();
+    const csp = headers["content-security-policy"].split("; ");
+    expect(csp, path).toEqual([
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' blob: data:",
+      "font-src 'self'",
+      "media-src 'self'",
+      "connect-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'"
+    ]);
+    expect(headers["x-content-type-options"], path).toBe("nosniff");
+    expect(headers["referrer-policy"], path).toBe("strict-origin-when-cross-origin");
+    expect(headers["x-frame-options"], path).toBe("DENY");
+    expect(headers["permissions-policy"], path).toBe("camera=(), microphone=(), geolocation=()");
+    expect(headers["x-powered-by"], path).toBeUndefined();
+  }
+});
+
+// Relève les violations par l'événement du navigateur, plus sûr que le seul texte de la console.
+async function collectCspViolations(page: Page) {
+  const violations: string[] = [];
+  await page.exposeFunction("reportCsp", (text: string) => violations.push(text));
+  await page.addInitScript(() => {
+    document.addEventListener("securitypolicyviolation", (event) => {
+      (window as unknown as { reportCsp: (text: string) => void }).reportCsp(
+        `${event.violatedDirective} ${event.blockedURI}`
+      );
+    });
+  });
+  page.on("console", (message) => {
+    if (/content security policy/i.test(message.text())) violations.push(message.text());
+  });
+  return violations;
+}
+
+for (const path of pages) {
+  test(`${path} ne provoque aucune violation de CSP`, async ({ page }) => {
+    const violations = await collectCspViolations(page);
+    await page.goto(path);
+    await expect(page.locator(".reading")).toBeAttached();
+    // Parcourt toute la page pour déclencher les chargements différés.
+    await page.evaluate(async () => {
+      for (let y = 0; y <= document.documentElement.scrollHeight; y += 600) {
+        window.scrollTo({ top: y, behavior: "instant" });
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+    });
+    await page.waitForLoadState("networkidle");
+    expect(violations).toEqual([]);
+  });
+}
+
+test("les galeries, l'agrandissement et la vidéo ne provoquent aucune violation de CSP", async ({ page }) => {
+  const violations = await collectCspViolations(page);
+  await page.goto("/residentiel");
+  await expect(page.locator(".reading")).toBeAttached();
+
+  await page.locator("#projets .views.feature").getByRole("button", { name: "Vue suivante" }).click();
+  await page.locator(".views.archive").getByRole("button", { name: "Vue suivante" }).click();
+
+  const pair = page.locator("#projets .views.pair");
+  await pair.getByRole("button", { name: "Agrandir · L’escalier et la verrière" }).click();
+  const enlarged = pair.getByRole("dialog").getByRole("img");
+  await expect.poll(() => enlarged.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await pair.getByRole("button", { name: "Fermer" }).click();
+
+  const film = page.locator(".film");
+  await film.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => film.locator("video").first().evaluate((video: HTMLVideoElement) => video.currentTime))
+    .toBeGreaterThan(0);
+  expect(violations).toEqual([]);
+});
+
+test("/contact est atteignable par un lien interne", async ({ page }) => {
+  await page.goto("/services");
+  await page.getByRole("navigation", { name: "À découvrir aussi" }).getByRole("link", { name: "Contact" }).click();
+  await page.waitForURL("**/contact");
+  await expect(page.getByRole("heading", { level: 1, name: "Contact" })).toBeVisible();
+});
+
+test.describe("/residentiel sur téléphone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+
+  test("aucune image ne dépasse 500 Ko au premier chargement", async ({ page }) => {
+    const images: Promise<{ url: string; size: number }>[] = [];
+    page.on("response", (response) => {
+      if (response.request().resourceType() !== "image") return;
+      images.push(response.body().then((body) => ({ url: response.url(), size: body.length })));
+    });
+    await page.goto("/residentiel");
+    await page.waitForLoadState("networkidle");
+    const loaded = await Promise.all(images);
+    expect(loaded.some((image) => image.url.includes("sejour.jpg"))).toBe(true);
+    expect(loaded.filter((image) => image.size > 500 * 1024)).toEqual([]);
+  });
+});

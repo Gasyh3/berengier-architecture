@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {pageMetadata,contact} from "@/lib/site";
 import {Gallery} from "@/components/Portfolio";
 
@@ -12,7 +13,7 @@ export default function Sante(){
     <section className="navy">
       <div className="folio">Aix-en-Provence / Lyon <span>Architecture intérieure</span></div>
       <div className="duo">
-        <div className="blueprint" aria-hidden="true"/>
+        <div className="blueprint" aria-hidden="true"><Image src="/assets/portfolio/sante0.webp" alt="" fill quality={85} preload fetchPriority="high" sizes="(max-width:760px) 92vw, 44vw"/></div>
         <div><h1>Espaces<br/>de santé.</h1>
         <p>Aménagement de cabinets médicaux, de centres de soins et de laboratoires de biologie médicale.</p>
         <a href="#faisabilite">Découvrir mon approche ↓</a></div>

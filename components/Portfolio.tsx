@@ -5,6 +5,18 @@ import {ArrowLeft, ArrowRight, X} from "lucide-react";
 import "./portfolio.css";
 
 type View = [number, string];
+
+// Largeur affichée de chaque vue : téléphone (760 px et moins), puis grand écran.
+const sizesFor = (layout: string, index: number) => {
+  const [phone, desktop] =
+    layout==="feature" ? [92, 95] :
+    layout==="archive" ? [100, 68] :
+    layout==="trio" ? [46, 31] :
+    layout==="ajaccio" && index > 1 ? [index < 4 ? 45 : 30, 18] :
+    [92, 47];
+  return `(max-width:760px) ${phone}vw, ${desktop}vw`;
+};
+
 export function Gallery({views, health=false, layout=""}: {views: View[], health?: boolean, layout?: string}) {
   const box = useRef<HTMLDialogElement>(null);
   const [current, select] = useState(0);
@@ -13,7 +25,7 @@ export function Gallery({views, health=false, layout=""}: {views: View[], health
   return <div className={"views " + layout}>
     {views.map(([id, label], index) => <button key={id} type="button" className="view" aria-label={"Agrandir · " + label}
       onClick={() => {select(index); box.current?.showModal()}}>
-      <Image src={src(id)} alt={label} fill sizes="(max-width:760px) 100vw, 55vw" unoptimized />
+      <Image src={src(id)} alt={label} fill sizes={sizesFor(layout, index)} quality={85} />
     </button>)}
     {layout==="feature" && <button className="advance" type="button" aria-label="Vue suivante"><ArrowRight size={21}/></button>}
     {layout==="archive" && <div className="switcher">
@@ -27,7 +39,8 @@ export function Gallery({views, health=false, layout=""}: {views: View[], health
       if(e.key==="ArrowRight") move(1);
     }}>
       <button aria-label="Fermer" onClick={()=>box.current?.close()}><X/></button>
-      <img key={current} loading="lazy" src={src(views[current][0])} alt={views[current][1]}/>
+      {/* Dialogue fermé = image masquée : le chargement différé attend l'ouverture. Sans sizes, la grande version est servie, pour le zoom. */}
+      <Image key={current} src={src(views[current][0])} alt={views[current][1]} width={2048} height={1366} quality={90}/>
       <div><button hidden={views.length===1} aria-label="Précédent" onClick={()=>move(-1)}><ArrowLeft/></button>
       <span aria-live="polite">{views[current][1]}</span>
       <button hidden={views.length===1} aria-label="Suivant" onClick={()=>move(1)}><ArrowRight/></button></div>

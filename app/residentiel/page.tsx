@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {pageMetadata} from "@/lib/site";
 import {Gallery} from "@/components/Portfolio";
 import Portrait from "@/components/Portrait";
@@ -13,6 +14,8 @@ export default function Residence(){
   return <div className="overflow-x-hidden">
     <article className="book homes">
       <section className="cover">
+        {/* La photo (2720 × 1568) couvre la hauteur de l'écran : sa largeur affichée vaut 1,74 fois cette hauteur. */}
+        <Image src="/assets/portfolio/sejour.jpg" alt="" fill quality={85} preload fetchPriority="high" sizes="max(100vw, 174svh, 1024px)"/>
         <p>Architecture intérieure<br/>Maisons &amp; appartements</p>
         <h1>Intérieurs.</h1>
         <a href="#debut">Découvrir mon approche ↓</a>

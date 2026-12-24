@@ -1,4 +1,7 @@
-export default function Portrait(){
+import Image from "next/image";
+
+// priority : seulement là où le portrait est la première image visible (/a-propos).
+export default function Portrait({priority=false}: {priority?: boolean}){
   return <section id="apropos" className="portrait">
     <div><small>À propos　 /　 Architecte d’intérieur</small>
       <h2>Quentin<br/>Bérengier</h2>
@@ -8,6 +11,6 @@ export default function Portrait(){
       <p>À Aix-en-Provence et à Lyon, je vous accompagne dans la rénovation de votre maison ou de votre appartement, des premiers croquis aux dernières finitions.</p>
       <a href="/residentiel#contact">Parlons de votre projet ↗</a>
     </div>
-    <img src="/assets/quentin.webp" loading="lazy" alt="Quentin Bérengier, architecte d’intérieur" width="1200" height="1798"/>
+    <Image src="/assets/quentin.webp" alt="Quentin Bérengier, architecte d’intérieur" width={1200} height={1798} sizes="(max-width:760px) 88vw, 37vw" quality={85} preload={priority} fetchPriority={priority ? "high" : undefined}/>
   </section>
 }

@@ -2,7 +2,7 @@
 .book section {padding:var(--pad)}
 .book .cocoa {background:#332923;color:#faf3e6}
 .book .olive {background:#43483b;color:#faf3e6}
-.book .cover {display:flex;flex-direction:column;justify-content:end;align-items:flex-start;min-height:max(590px,100svh);background:linear-gradient(#1b100ba6,transparent 35%,#1b100bbb),url(/assets/portfolio/sejour.jpg) center/cover;color:white}
+.book .cover {display:flex;flex-direction:column;justify-content:end;align-items:flex-start;min-height:max(590px,100svh);color:white}
 .book .cover p,.folio {font:500 clamp(10px,.87vw,16px)/1.45 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
 .folio {display:flex;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid;margin-bottom:clamp(28px,4vw,82px)}
 .folio span{text-align:right}
@@ -32,7 +32,8 @@ body:has(.care) > footer :is(h2,h3,p,a,span){color:white;font-family:Arial,sans-
 .care .folio {text-transform:none;letter-spacing:.01em;font-size:clamp(13px,1.1vw,24px)}
 .care .folio span,.care a {color:#315991}
 .navy .folio span,.navy a {color:#a7c7ec}
-.blueprint {background:url(/assets/portfolio/sante0.webp) center/cover;aspect-ratio:1.14}
+.blueprint {position:relative;aspect-ratio:1.14}
+.blueprint img {object-fit:cover}
 .plan {grid-template-columns:1fr;margin:0}
 .plan .view {aspect-ratio:.96}
 .plans .view {aspect-ratio:1.23}

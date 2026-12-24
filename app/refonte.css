@@ -5,7 +5,8 @@ body .entree small,body .entree span{font-size:clamp(11px,1vw,18px);letter-spaci
 body .care h2,body .care h1 {letter-spacing:-.04em;line-height:1.04}
 .reading {height:3px;position:fixed;inset:0 0 auto;background:#c5a37b;transform-origin:left;z-index:90;pointer-events:none}
 body .book .cover{position:relative;overflow:hidden;isolation:isolate;background:#30261f}
-.book .cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1b100ba6,transparent 35%,#1b100bbb),url(/assets/portfolio/sejour.jpg) center/cover;transform:translateY(var(--drift,0))}
+.book .cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1b100ba6,transparent 35%,#1b100bbb);transform:translateY(var(--drift,0))}
+.book .cover>img{z-index:-2;object-fit:cover;transform:translateY(var(--drift,0))}
 .book .pause{min-height:72svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-block:10vw}
 .book .pause h2 {max-width:19ch;font-size:clamp(38px,5.6vw,120px);margin:38px auto 24px;text-wrap:balance}
 .book .pause p{font-size:clamp(21px,2.4vw,48px);color:#78583f;line-height:1.25;max-width:40ch}
@@ -61,7 +62,8 @@ body #contact.bg-darkbase{margin:0;min-height:auto;padding-block:7vw}
  body header>div{padding-inline:14px!important;font-size:14px}
  body header img{max-width:54px}
 }
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* Départ à 1 % et non 0 : Chrome compte alors le titre dans le LCP dès sa première image, pas à la fin du fondu. */
+@keyframes rise{from{opacity:.01;transform:translateY(22px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
  .reveal {transition:opacity .75s,transform .95s cubic-bezier(.18,.7,.25,1)}
  .reveal:not(.entered){opacity:0;transform:translateY(34px)}
@@ -113,6 +115,8 @@ body #contact.bg-darkbase{margin:0;min-height:auto;padding-block:7vw}
 .book .feature{position:relative;grid-template-columns:1fr;isolation:isolate}
 .book .feature .view{grid-area:1/1;aspect-ratio:1360/784;opacity:0;pointer-events:none;touch-action:pan-y pinch-zoom;transition:opacity .55s ease}
 .book .feature .view.active,.book .feature:not(:has(.active)) .view:first-child{opacity:1;pointer-events:auto;z-index:1}
+/* Les vues cachées se chargent quand la galerie apparaît (classe posée par motionSite.js), pas à l'arrivée sur la page. */
+.homes .feature:not(.entered) .view:not(:first-child) img{display:none}
 .book .advance{position:absolute;right:clamp(10px,1.4vw,28px);bottom:clamp(10px,1.4vw,28px);border:1px solid #ffffffa6;border-radius:50%;background:#231a1466;color:white;width:44px;height:44px;display:grid;place-items:center;z-index:2;transition:background .3s}
 .book .advance:hover{background:#231a14bb}
 .book .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
