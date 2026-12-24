@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const pages = [
   "/",
@@ -230,3 +230,58 @@ test.describe("/residentiel sur téléphone", () => {
     expect(loaded.filter((image) => image.size > 500 * 1024)).toEqual([]);
   });
 });
+
+for (const path of pages) {
+  test(`${path} ne charge aucune ressource manquante ni image cassée`, async ({ page }) => {
+    test.setTimeout(60_000);
+    const problems: string[] = [];
+    page.on("response", (response) => {
+      if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
+    });
+    page.on("requestfailed", (request) => {
+      if (request.resourceType() === "image") problems.push(`échec ${request.url()}`);
+    });
+    // Attend le décodage de l'image visée ; une image cassée est signalée avec son adresse.
+    const checkImage = async (image: Locator) => {
+      const broken = await image.evaluate((node: HTMLImageElement) => {
+        // Pied de page masqué de l'accueil : une image non affichée n'est jamais chargée.
+        if (node.getClientRects().length === 0) return null;
+        return node.decode().then(
+          () => null,
+          () => node.currentSrc || node.src
+        );
+      });
+      if (broken) problems.push(`image cassée ${broken}`);
+    };
+
+    await page.goto(path);
+    await expect(page.locator(".reading")).toBeAttached();
+    await page.evaluate(async () => {
+      for (let y = 0; y <= document.documentElement.scrollHeight; y += 500) {
+        window.scrollTo({ top: y, behavior: "instant" });
+        await new Promise((resolve) => setTimeout(resolve, 60));
+      }
+    });
+    await page.waitForLoadState("networkidle");
+
+    for (const gallery of await page.locator(".views").all()) {
+      const count = await gallery.locator(".view").count();
+      const next = gallery.locator(".advance, .forward");
+      if (await next.count()) {
+        for (let i = 0; i < count; i++) await next.click();
+      }
+      // Ouvre l'agrandissement depuis une vue cliquable, puis fait le tour de toutes les photos.
+      const dialog = gallery.locator("dialog");
+      await gallery.locator(".view:not([aria-hidden=true])").first().click();
+      for (let i = 0; i < count; i++) {
+        await checkImage(dialog.locator("img"));
+        if (count > 1) await dialog.getByRole("button", { name: "Suivant" }).click();
+      }
+      await dialog.getByRole("button", { name: "Fermer" }).click();
+    }
+
+    // Toutes les images de la page, agrandissements fermés exclus.
+    for (const image of await page.locator("body img:not(dialog img)").all()) await checkImage(image);
+    expect(problems).toEqual([]);
+  });
+}

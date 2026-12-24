@@ -19,6 +19,11 @@ const csp = [
 const nextConfig = {
   poweredByHeader: false,
   images: {
+    // Seuls dossiers de photos acceptés par l'optimiseur, sans paramètre d'adresse : protège le quota de Vercel.
+    localPatterns: [
+      { pathname: "/assets/*", search: "" },
+      { pathname: "/assets/portfolio/*", search: "" }
+    ],
     // 75 : accueil (valeur par défaut). 85 : photos et plans dans la page. 90 : photo agrandie.
     qualities: [75, 85, 90],
     // 31 jours : chaque image expirée est refaite et compte dans le quota de Vercel.
