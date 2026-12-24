@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: `${siteUrl}/`, lastModified, changeFrequency: "monthly", priority: 1.0 },
+    ...["/residentiel", "/sante"].map(path => ({ url: siteUrl + path, lastModified, priority: 0.9 })),
     ...seoPages.map((page) => ({
       url: `${siteUrl}${page.href}`,
       lastModified,

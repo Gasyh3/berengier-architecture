@@ -7,7 +7,7 @@ const path = "/contact";
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
-    "Contactez Bérengier Architecture, architecte d’intérieur à Lyon, pour vos projets d’aménagement, plans techniques, rendus 3D et permis de construire.",
+    "Contactez Bérengier Architecture, architecte d’intérieur à Aix-en-Provence et à Lyon, pour vos projets d’aménagement, plans techniques, rendus 3D et permis de construire.",
   path
 });
 
@@ -23,7 +23,7 @@ export default function ContactPage() {
       sections={[
         {
           title: "Localisation",
-          paragraphs: ["Lyon — interventions dans le quart Sud-Est de la France, et à distance selon les projets."]
+          paragraphs: ["Aix-en-Provence / Lyon"]
         }
       ]}
     />

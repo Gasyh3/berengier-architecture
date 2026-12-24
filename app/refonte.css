@@ -1,0 +1,147 @@
+body,body *:not(svg):not(path){font-family:var(--font-racoleta),Georgia,serif!important}
+body header a {font-weight:400!important}
+body .entree h2{letter-spacing:-.04em!important}
+body .entree small,body .entree span{font-size:clamp(11px,1vw,18px);letter-spacing:.13em}
+body .care h2,body .care h1 {letter-spacing:-.04em;line-height:1.04}
+.reading {height:3px;position:fixed;inset:0 0 auto;background:#c5a37b;transform-origin:left;z-index:90;pointer-events:none}
+body .book .cover{position:relative;overflow:hidden;isolation:isolate;background:#30261f}
+.book .cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1b100ba6,transparent 35%,#1b100bbb);transform:translateY(var(--drift,0))}
+.book .cover>img{z-index:-2;object-fit:cover;transform:translateY(var(--drift,0))}
+.book .pause{min-height:72svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-block:10vw}
+.book .pause h2 {max-width:19ch;font-size:clamp(38px,5.6vw,120px);margin:38px auto 24px;text-wrap:balance}
+.book .pause p{font-size:clamp(21px,2.4vw,48px);color:#78583f;line-height:1.25;max-width:40ch}
+.book .pause nav{display:flex;justify-content:center;flex-wrap:wrap;gap:0 2.5vw;margin-top:3vw}
+.book .pause nav a:hover,.portrait a:hover{color:#98582f}
+.book small,.portrait small{font-size:clamp(11px,1vw,17px);text-transform:uppercase;letter-spacing:.14em}
+.book .linen{background:#e5d9c6}
+.book .linen h2{font-size:clamp(34px,4.6vw,94px);max-width:26ch}
+.book .principles{background:#e3ddcf;padding-block:8vw}
+.book .principles>small{display:block;margin-bottom:50px}
+.book details{border-top:1px solid #85776188}
+.book details:last-child{border-bottom:1px solid #85776188}
+.book summary{cursor:pointer;list-style:none;display:flex;gap:3vw;align-items:center;line-height:1.12;padding:22px 0;font-size:clamp(26px,4.2vw,90px);letter-spacing:-.035em}
+.book summary::-webkit-details-marker{display:none}
+.book summary:after{content:"+";margin-left:auto;font-size:30px}
+.book details[open] summary:after{content:"−"}
+.book details[open] summary,.book summary:hover{color:#81502d}
+.book details p{padding:0 0 32px 0;max-width:58ch}
+.book .principles details p{margin-left:calc(3vw + 1.5em)}
+.book .studio,.portrait{display:grid;grid-template-columns:1.2fr 1fr;gap:7vw;align-items:center;padding:6vw;background:#eee7db;color:#302821}
+.studio h2,.portrait h2{margin:28px 0}
+.studio>div>p{margin-bottom:28px}
+.studio details summary{font-size:clamp(21px,2vw,44px);padding:14px 0}
+.film{position:relative;background:#211e18;width:100%;height:min(76svh,62vw);overflow:hidden}
+.film video{width:100%;height:100%;object-fit:cover}
+.film button{position:absolute;bottom:16px;left:16px;padding:10px 17px;border-radius:30px;background:#1a1713cc;color:white}
+.film .nextFilm{left:auto;right:16px}
+.portrait{background:#ded6c8}
+.portrait h2{font-size:clamp(52px,7vw,148px);letter-spacing:-.05em;line-height:.96}
+.portrait p{font-size:clamp(17px,1.35vw,25px);max-width:51ch;margin:1.1em 0;line-height:1.55}
+.portrait img{width:100%;height:auto;max-height:85svh;object-fit:cover;object-position:50% 25%}
+.portrait a{display:inline-block;margin-top:15px;padding-bottom:5px;border-bottom:1px solid}
+.switcher{display:none}
+.switcher output{margin-right:auto;font-size:clamp(15px,1.35vw,26px)}
+.switcher button{display:grid;place-items:center;min-height:46px;width:46px;border-radius:50%}
+.switcher button:hover{background:#a1897133}
+.book .views dialog{z-index:10}
+body #contact.bg-darkbase{margin:0;min-height:auto;padding-block:7vw}
+@media(min-width:761px){
+}
+@media(max-width:760px){
+ .book .studio,.portrait{grid-template-columns:minmax(0,1fr);padding:55px 6vw}
+ .portrait img{grid-row:1;max-height:60svh}
+ .film{height:min(66svh,128vw)}
+ .switcher{flex-wrap:wrap;justify-content:center}
+ .switcher output{width:100%;text-align:center}
+ .book .pause{padding:70px 6vw}
+ .book .pause nav{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:0 14px;text-align:left}
+ .book .principles{padding-block:60px}
+ .book .principles details p{margin-left:0}
+ .book .cover h1{font-size:clamp(54px,16vw,92px)}
+ .book .cover p{font-size:11px}
+ body header>div{padding-inline:14px!important;font-size:14px}
+ body header img{max-width:54px}
+}
+/* Départ à 1 % et non 0 : Chrome compte alors le titre dans le LCP dès sa première image, pas à la fin du fondu. */
+@keyframes rise{from{opacity:.01;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .reveal {transition:opacity .75s,transform .95s cubic-bezier(.18,.7,.25,1)}
+ .reveal:not(.entered){opacity:0;transform:translateY(34px)}
+ .pause p.reveal{transition-delay:.16s}
+ .book details[open] p,.cover h1,.film video:not([hidden]),.entree a div,.care h1,dialog[open] img{animation:rise .65s ease-out}
+ .entree a:last-child div{animation-delay:.11s;animation-fill-mode:backwards}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body *{transition:none!important;animation:none!important}}
+
+.homes .wide .view:first-child,.homes .maison .view:first-child{aspect-ratio:1.75}
+#projets .view{aspect-ratio:1.735}
+.homes .ajaccio{grid-template-columns:repeat(10,minmax(0,1fr))}
+.ajaccio .view{grid-column:span 2;aspect-ratio:780/1398}
+.ajaccio .view:nth-child(-n+2){grid-column:span 5;aspect-ratio:1780/993}
+.book .archives{background:#f8f5ef;overflow:hidden}
+.archives .folio{margin-bottom:28px}
+.archives h2{text-align:center;margin:3vw auto}
+.archives .archive.ready{display:grid;grid-template-columns:100%;grid-template-rows:min(39vw,57svh) auto;gap:22px;margin-top:30px}
+.archive.ready .view{grid-area:1/1;height:100%;aspect-ratio:auto;transition:opacity .5s,transform .7s cubic-bezier(.2,.65,.25,1);touch-action:pan-y}
+.archive.ready .view img{object-fit:contain}
+.archive.ready .view[data-position=center]{width:75%;justify-self:center;z-index:2}
+.archive.ready .view:not([data-position=center]){cursor:pointer;opacity:.62;width:36%}
+.archive.ready .view:not([data-position=center]) img{object-fit:cover}
+.archive.ready .view[data-position=away]{visibility:hidden;opacity:0}
+.archive.ready .view[data-position=left]{transform:translateX(-73%) scaleY(.84)}
+.archive.ready .view[data-position=right]{transform:translateX(251%) scaleY(.84)}
+.archive.ready .switcher{grid-area:2/1;display:flex;align-items:center;gap:12px;width:75%;justify-self:center}
+.archive progress{appearance:none;flex:1;min-width:0;height:2px;background:#d9d2c7;color:#544a39;accent-color:#544a39}
+.archive progress::-webkit-progress-bar{background:#d9d2c7}
+.archive progress::-webkit-progress-value{background:#544a39;transition:width .5s}
+.archive .switcher button{border:1px solid #a79881}
+@media(max-width:760px){
+ .homes .ajaccio{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+ .ajaccio .view:nth-child(-n+2){grid-column:span 6}
+ .ajaccio .view:nth-child(3),.ajaccio .view:nth-child(4){grid-column:span 3}
+ .archives .archive.ready{grid-template-rows:min(91vw,55svh) auto}
+ .archive.ready .view[data-position=center]{width:84%}
+ .archive.ready .view[data-position=left]{transform:translateX(-86%) scaleY(.78)}
+ .archive.ready .view[data-position=right]{transform:translateX(264%) scaleY(.78)}
+ .archive.ready .switcher{width:100%;gap:12px}
+ .archive progress{flex:none;width:40%}
+ .archive .switcher output{min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .archive.ready .view[data-position=center]{animation:rise .52s ease-out}
+}
+.book .recent{margin-top:clamp(36px,6vw,88px);font-size:clamp(24px,2.4vw,48px)}
+.book .recent+nav{margin-top:0}
+.book .feature{position:relative;grid-template-columns:1fr;isolation:isolate}
+.book .feature .view{grid-area:1/1;aspect-ratio:1360/784;opacity:0;pointer-events:none;touch-action:pan-y pinch-zoom;transition:opacity .55s ease}
+.book .feature .view.active,.book .feature:not(:has(.active)) .view:first-child{opacity:1;pointer-events:auto;z-index:1}
+/* Les vues cachées se chargent quand la galerie apparaît (classe posée par motionSite.js), pas à l'arrivée sur la page. */
+.homes .feature:not(.entered) .view:not(:first-child) img{display:none}
+.book .advance{position:absolute;right:clamp(10px,1.4vw,28px);bottom:clamp(10px,1.4vw,28px);border:1px solid #ffffffa6;border-radius:50%;background:#231a1466;color:white;width:44px;height:44px;display:grid;place-items:center;z-index:2;transition:background .3s}
+.book .advance:hover{background:#231a14bb}
+.book .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.trio .view{aspect-ratio:4/5}
+.trio .view:first-child img{object-fit:contain}
+.book .pair,.book .trio{gap:var(--gap)}
+.book .pair .view{aspect-ratio:1360/784}
+@media(max-width:760px){
+ .book .trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trio .view:first-child{grid-column:1/-1;aspect-ratio:1.15}
+ .book .feature .view{aspect-ratio:1360/784}
+}
+.book dialog img,.archive.ready .view{touch-action:pan-y pinch-zoom}
+@media(max-height:500px) and (orientation:landscape){
+ .book dialog[open]{height:100dvh;padding:0;position:fixed}
+ .book dialog[open]>img{height:100dvh}
+ .book dialog[open]>button,.book dialog[open]>div button{position:absolute;background:#1119;border-radius:50%;z-index:2}
+ .book dialog[open]>button{top:6px;right:6px}
+ .book dialog[open]>div button{top:calc(50% - 23px)}
+ .book dialog[open]>div button:first-child{left:6px}
+ .book dialog[open]>div button:last-child{right:6px}
+ .book dialog[open]>div span{position:absolute;bottom:0;background:#1119;padding:2px 10px;font-size:13px}
+}
+
+.care .feasibility {background:white;text-align:center;padding-block:clamp(64px,8vw,160px) 2vw}
+.care .feasibility h2 {max-width:22ch;margin:auto;text-wrap:balance}
+.care .feasibility p {max-width:62ch;margin-inline:auto;text-wrap:pretty}
+.care .feasibility h2 + p {margin-top:clamp(24px,2.4vw,48px)}

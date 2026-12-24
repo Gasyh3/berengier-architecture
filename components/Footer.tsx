@@ -3,10 +3,12 @@ import Link from "next/link";
 import { contact, seoPages } from "@/lib/site";
 
 const quickLinks = [
-  { href: "/#services", label: "Services" },
-  { href: "/#apropos", label: "A Propos" },
-  { href: "/#conception-video", label: "Conception Vidéo" },
-  { href: "/#contact", label: "Contact" }
+  { href: "/residentiel", label: "Résidentiel" },
+  { href: "/sante", label: "Espaces de santé" },
+  { href: "/residentiel#services", label: "Services" },
+  { href: "/residentiel#apropos", label: "À propos" },
+  { href: "/residentiel#projets", label: "Projets" },
+  { href: "/residentiel#contact", label: "Contact" }
 ];
 
 const serviceLinks = seoPages.filter((page) => page.href !== "/a-propos" && page.href !== "/contact");
@@ -18,7 +20,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-10">
           <div className="sm:col-span-2 lg:col-span-12 xl:col-span-3">
             <Image
-              src="/assets/logo/noir_sf.png"
+              src="/assets/logo/noir_sf.svg"
               alt="Bérengier Architecture"
               width={260}
               height={72}
@@ -48,7 +50,7 @@ export default function Footer() {
                   {contact.phoneDisplay}
                 </a>
               </p>
-              <p>Lyon et quart Sud-Est FRANCE.</p>
+              <p>Aix-en-Provence / Lyon</p>
             </div>
           </div>
 

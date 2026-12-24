@@ -15,7 +15,7 @@ type ContentPageProps = {
 };
 
 export default function ContentPage({ path, title, intro, sections }: ContentPageProps) {
-  const related = seoPages.filter((page) => page.href !== path && page.href !== "/contact");
+  const related = seoPages.filter((page) => page.href !== path);
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -89,7 +89,7 @@ export default function ContentPage({ path, title, intro, sections }: ContentPag
           <a href={`tel:${contact.phone}`} className="hover:underline">
             {contact.phoneDisplay}
           </a>
-          <Link href="/#contact" className="hover:underline">
+          <Link href="/residentiel#contact" className="hover:underline">
             Me contacter →
           </Link>
         </div>
