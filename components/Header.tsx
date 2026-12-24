@@ -30,7 +30,7 @@ export default function Header() {
             width={128}
             height={128}
             className="h-12 w-auto md:h-24"
-            priority
+            preload
           />
         </Link>
 

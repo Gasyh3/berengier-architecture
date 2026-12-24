@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const siteUrl = "https://atelier-berengier.fr";
+export const siteUrl = "https://www.berengier-architecture.fr";
 export const siteName = "Bérengier Architecture";
 
 export const contact = {

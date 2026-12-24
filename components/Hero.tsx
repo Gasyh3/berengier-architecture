@@ -18,8 +18,8 @@ export default function Hero() {
           <span className="mb-4 block font-sans text-xs font-medium uppercase tracking-[0.3em] text-white/80 sm:mb-6 sm:text-sm lg:text-base">
             Architecte d’intérieur à Lyon
           </span>
-          <span className="block">Créer l'évidence,</span>
-          <span className="block text-[#C9B99A]">Sublimer l'existant.</span>
+          <span className="block">Créer l&apos;évidence,</span>
+          <span className="block text-[#C9B99A]">Sublimer l&apos;existant.</span>
         </h1>
       </div>
     </section>

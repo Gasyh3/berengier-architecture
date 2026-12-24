@@ -140,7 +140,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${racoleta.variable} ${reboleta.variable}`}>
+    <html lang="fr" data-scroll-behavior="smooth" className={`${racoleta.variable} ${reboleta.variable}`}>
       <head>
         <script
           type="application/ld+json"
