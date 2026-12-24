@@ -30,7 +30,7 @@ export default function ContactSection() {
           <div className="mt-12 w-full max-w-md rounded-2xl border border-white/10 bg-black/40 p-6 shadow-lg">
             <div className="flex h-16 w-full items-center justify-center">
               <Image
-                src="/assets/logo/blanc_sf.png"
+                src="/assets/logo/blanc_sf.svg"
                 alt="Bérengier Architecture"
                 width={260}
                 height={64}
@@ -84,8 +84,8 @@ export default function ContactSection() {
                   Localisation
                 </h3>
                 <div className="mt-4 text-base leading-relaxed text-white/90 sm:mt-5 sm:text-xl lg:text-2xl">
-                  <p>LYON</p>
-                  <p>Interventions Quart Sud-Est France.</p>
+                  <p>Aix-en-Provence / Lyon</p>
+                  
                 </div>
               </div>
             </div>

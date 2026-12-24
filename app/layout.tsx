@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import Motion from "@/components/Motion";
 import { racoleta, reboleta } from "./fonts";
-import "./globals.css";
+import "./globals.css"; import "./refonte.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import InitialLoader from "@/components/InitialLoader";
+
 import { contact, siteName, siteUrl, socialLinks } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
 
-const defaultTitle = "Architecte d’intérieur à Lyon | Bérengier Architecture";
+
+const defaultTitle = "Architecte d’intérieur à Aix-en-Provence et Lyon | Bérengier Architecture";
 const defaultDescription =
-  "Architecte d’intérieur à Lyon : plans d’état des lieux, plans techniques, rendus 3D photoréalistes et permis de construire, pour particuliers et professionnels.";
+  "Architecte d’intérieur à Aix-en-Provence et Lyon : plans d’état des lieux, plans techniques, rendus 3D photoréalistes et permis de construire, pour maisons, appartements et espaces de santé.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Bérengier Architecture — Architecte d’intérieur à Lyon"
+        alt: "Bérengier Architecture — Architecte d’intérieur à Aix-en-Provence et Lyon"
       }
     ]
   },
@@ -55,8 +55,8 @@ export const metadata: Metadata = {
     images: ["/og-image.jpg"]
   },
   icons: {
-    icon: "/assets/favicon.ico",
-    apple: "/assets/logo/ico.png"
+    icon: "/assets/logo/ico.svg",
+    apple: "/assets/logo/ico.svg"
   }
 };
 
@@ -81,7 +81,7 @@ const jsonLd = {
       name: siteName,
       url: siteUrl,
       image: `${siteUrl}/og-image.jpg`,
-      logo: `${siteUrl}/assets/logo/noir_sf.png`,
+      logo: `${siteUrl}/assets/logo/noir_sf.svg`,
       description: defaultDescription,
       address: {
         "@type": "PostalAddress",
@@ -116,7 +116,7 @@ const jsonLd = {
         "Rendus 3D photoréalistes",
         "Permis de construire",
         "Déclaration préalable",
-        "Vidéo architecturale"
+
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -127,7 +127,7 @@ const jsonLd = {
           "Plans techniques et d’exécution",
           "Rendus 3D photoréalistes",
           "Permis de construire et déclaration préalable",
-          "Conception vidéo pour professionnels de l’aménagement"
+
         ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } }))
       }
     }
@@ -147,8 +147,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.className} bg-slate-50 text-slate-900`}>
-        <InitialLoader />
+      <body className={`font-racoleta bg-slate-50 text-slate-900`}>
+        <Motion />
         <Header />
         <main>{children}</main>
         <Footer />
@@ -156,3 +156,4 @@ export default function RootLayout({
     </html>
   );
 }
+

@@ -5,7 +5,7 @@ export default function Loading() {
     <div className="fixed inset-0 z-[9999] flex min-h-screen w-full items-center justify-center bg-darkbase">
       <div className="flex flex-col items-center gap-8">
         <Image
-          src="/assets/logo/blanc_sf.png"
+          src="/assets/logo/blanc_sf.svg"
           alt="Bérengier Architecture"
           width={180}
           height={60}

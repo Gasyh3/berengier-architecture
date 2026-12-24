@@ -7,7 +7,7 @@ const path = "/services";
 export const metadata: Metadata = pageMetadata({
   title: "Services d’architecture d’intérieur",
   description:
-    "Services à la carte à Lyon : plan d’état des lieux, plan projet, plans techniques, rendus 3D photoréalistes et permis de construire, pour particuliers et professionnels.",
+    "Services à la carte à Lyon : plan d’état des lieux, plan projet, plans techniques, rendus 3D photoréalistes et permis de construire, pour les particuliers.",
   path
 });
 
@@ -17,7 +17,7 @@ export default function ServicesPage() {
       path={path}
       title="Services d’architecture d’intérieur"
       intro={[
-        "Que vous soyez professionnel ou particulier, Bérengier Architecture vous accompagne sur l’ensemble du projet ou vous propose ses services à la carte.",
+        "Pour votre maison ou votre appartement, vous pouvez me confier une étude ciblée ou une rénovation complète.",
         "Chaque prestation est pensée pour clarifier vos choix et sécuriser les étapes du chantier."
       ]}
       sections={[
@@ -49,12 +49,6 @@ export default function ServicesPage() {
           title: "PC/DP — Permis de construire et déclaration préalable",
           paragraphs: [
             "Préparation des dossiers et des pièces graphiques nécessaires aux démarches administratives locales."
-          ]
-        },
-        {
-          title: "Pour les professionnels de l’aménagement",
-          paragraphs: [
-            "Cuisinistes, menuisiers, fabricants ou revendeurs de mobilier sur-mesure : je réalise aussi vos plans, rendus 3D et contenus vidéo pour présenter vos projets à vos clients."
           ]
         }
       ]}

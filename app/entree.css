@@ -1,0 +1,27 @@
+body:has(.entree) > footer {display:none}
+.entree {position:relative;display:flex;height:100vh;height:100svh;min-height:420px;color:white;background:#302a22;text-align:center}
+.entree h1 {position:absolute;width:clamp(195px,20vw,320px);left:50%;transform:translateX(-50%);bottom:6%;z-index:2;pointer-events:none}
+.entree a {position:relative;display:grid;place-items:center;overflow:hidden;flex:1 1 0;min-width:0;transition:flex-grow .85s cubic-bezier(.22,.7,.25,1)}
+.entree a+a {border-left:1px solid #fff9}
+.entree a img {object-fit:cover;transition:transform 1.4s}
+.entree a:before {content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#130f0a99, #19150e30 30%, #15120d99 64%,#130f0a88)}
+.entree a div {z-index:1;margin-top:12vh}
+.entree small,.entree span {font:500 clamp(10px,.85vw,15px) Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em}
+.entree h2 {font:400 4.65vw/1.15 var(--font-racoleta),Georgia,serif;letter-spacing:-.04em;margin:15px 0 32px}
+.entree span {display:inline-flex;align-items:center;gap:14px;border-bottom:1px solid #fffc;padding-bottom:8px}
+.entree a:focus-visible {outline:3px solid white;outline-offset:-6px;z-index:2}
+@media(min-width:761px) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+ .entree a:is(:hover,:focus-visible) {flex-grow:1.55}
+ .entree a:hover img {transform:scale(1.05)}
+}
+@media(max-width:760px){
+ .entree {flex-direction:column;min-height:580px}
+ .entree h1 {bottom:3%;width:175px}
+ .entree a+a {border-left:0;border-top:1px solid #fff9}
+ .entree a div {margin-top:54px}
+ .entree a+a div {margin-top:0}
+ .entree h2 {font-size:clamp(34px,10vw,58px);margin:10px 0 20px}
+}
+
+.entree a:last-child h2 {font-family:Arial,sans-serif;letter-spacing:-.06em}
+.entree a:last-child:before {background:linear-gradient(#07182c99,#07182c50 32%,#07182cb5 68%,#07182c94)}

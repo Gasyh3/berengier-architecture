@@ -21,7 +21,7 @@ export const seoPages = [
   { href: "/services", label: "Services d’architecture d’intérieur" },
   { href: "/plans-3d-architecture", label: "Plans et rendus 3D" },
   { href: "/permis-de-construire-lyon", label: "Permis de construire à Lyon" },
-  { href: "/conception-video", label: "Conception vidéo" },
+
   { href: "/a-propos", label: "À propos" },
   { href: "/contact", label: "Contact" }
 ] as const;

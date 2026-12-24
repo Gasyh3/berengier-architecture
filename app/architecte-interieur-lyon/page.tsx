@@ -17,7 +17,7 @@ export default function ArchitecteInterieurLyonPage() {
       path={path}
       title="Architecte d’intérieur à Lyon"
       intro={[
-        "Bérengier Architecture accompagne les particuliers et les professionnels qui souhaitent transformer leurs espaces de vie et de travail à Lyon et en Auvergne-Rhône-Alpes.",
+        "Bérengier Architecture accompagne les particuliers qui souhaitent rénover leur logement à Lyon et en Auvergne-Rhône-Alpes.",
         "Rénover, réagencer, optimiser un espace : au-delà de l’esthétique, je propose des solutions claires, fonctionnelles et durables, appuyées par des plans précis et des visuels 3D réalistes."
       ]}
       sections={[
@@ -47,7 +47,7 @@ export default function ArchitecteInterieurLyonPage() {
             "Plans techniques et plans d’exécution",
             "Rendus 3D photoréalistes",
             "Permis de construire et déclaration préalable",
-            "Conception vidéo pour valoriser vos projets"
+
           ]
         },
         {
